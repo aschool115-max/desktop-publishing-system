@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: desktop-publishing-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BUSINESS_NAME
+        value: My Desktop Publishing Center
+      - key: USD_TO_LRD
+        value: "190"
